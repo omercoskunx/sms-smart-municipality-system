@@ -1,0 +1,26 @@
+{
+  "smsApp": {
+    "category": {
+      "home": {
+        "title": "Categories",
+        "refreshListLabel": "Listeyi yenile",
+        "createLabel": "Yeni Category ekle",
+        "createOrEditLabel": "Yeni Category ekle veya guncelle",
+        "notFound": "Categories kaydi bulunamadi"
+      },
+      "created": "{{ param }} ID ile bir Category eklendi",
+      "updated": "{{ param }} nolu Category guncellendi",
+      "deleted": "{{ param }} nolu Category silindi",
+      "delete": {
+        "question": "{{ id }} nolu Category silinecek. Devem etmek istiyor musunuz?"
+      },
+      "detail": {
+        "title": "Category"
+      },
+      "id": "ID",
+      "name": "Name",
+      "description": "Description",
+      "employees": "Employees"
+    }
+  }
+}

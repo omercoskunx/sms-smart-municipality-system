@@ -1,0 +1,37 @@
+/*
+* Bootstrap overrides https://v4-alpha.getbootstrap.com/getting-started/options/
+* All values defined in bootstrap source
+* https://github.com/twbs/bootstrap/blob/v4-dev/scss/_variables.scss can be overwritten here
+* Make sure not to add !default to values here
+*/
+
+// Override Bootstrap variables
+$primary: #4e54c8;
+$secondary: #8f94fb;
+$success: #2dce89;
+$info: #11cdef;
+$warning: #fb6340;
+$danger: #f5365c;
+$light: #f8f9fe;
+$dark: #172b4d;
+
+$body-bg: #f8f9fe;
+$body-color: #525f7f;
+
+$border-radius: 0.5rem;
+$border-radius-lg: 0.75rem;
+$border-radius-sm: 0.25rem;
+
+$box-shadow:
+  0 7px 14px rgba(50, 50, 93, 0.1),
+  0 3px 6px rgba(0, 0, 0, 0.08);
+$box-shadow-lg:
+  0 15px 35px rgba(50, 50, 93, 0.1),
+  0 5px 15px rgba(0, 0, 0, 0.07);
+
+$font-family-sans-serif: 'Nunito', 'Helvetica Neue', Arial, sans-serif;
+$headings-font-weight: 600;
+
+$enable-gradients: true;
+$enable-shadows: true;
+$enable-responsive-font-sizes: true;

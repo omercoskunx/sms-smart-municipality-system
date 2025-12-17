@@ -1,0 +1,30 @@
+# Sample configuration that documents which environment variables you must provide.
+# Copy this file to `application.yml` or your own profile-specific YAML and remove
+# any real secrets before committing.
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/sms}
+    username: ${SPRING_DATASOURCE_USERNAME:sms}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  liquibase:
+    url: ${SPRING_LIQUIBASE_URL:${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/sms}}
+    user: ${SPRING_LIQUIBASE_USER:${SPRING_DATASOURCE_USERNAME:sms}}
+    password: ${SPRING_LIQUIBASE_PASSWORD:${SPRING_DATASOURCE_PASSWORD:}}
+
+jhipster:
+  security:
+    authentication:
+      jwt:
+        base64-secret: ${JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET:cGxhY2Vob2xkZXI=}
+
+openai:
+  api-key: ${OPENAI_API_KEY:}
+  model: gpt-4o-mini
+  max-tokens: 500
+  temperature: 0.7
+  api-url: https://api.openai.com/v1/chat/completions
+
+server:
+  ssl:
+    key-store-password: ${TLS_KEYSTORE_PASSWORD:}

@@ -1,0 +1,29 @@
+{
+  "smsApp": {
+    "notification": {
+      "home": {
+        "title": "Notifications",
+        "refreshListLabel": "Listeyi yenile",
+        "createLabel": "Yeni Notification ekle",
+        "createOrEditLabel": "Yeni Notification ekle veya guncelle",
+        "notFound": "Notifications kaydi bulunamadi"
+      },
+      "created": "{{ param }} ID ile bir Notification eklendi",
+      "updated": "{{ param }} nolu Notification guncellendi",
+      "deleted": "{{ param }} nolu Notification silindi",
+      "delete": {
+        "question": "{{ id }} nolu Notification silinecek. Devem etmek istiyor musunuz?"
+      },
+      "detail": {
+        "title": "Notification"
+      },
+      "id": "ID",
+      "message": "Message",
+      "createdDate": "Created Date",
+      "isRead": "Is Read",
+      "type": "Type",
+      "complaint": "Complaint",
+      "user": "User"
+    }
+  }
+}

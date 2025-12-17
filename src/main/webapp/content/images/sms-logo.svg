@@ -1,0 +1,16 @@
+<svg width="96" height="96" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="smsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e54c8"/>
+      <stop offset="100%" stop-color="#12c2e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="18" fill="#0e1a2b"/>
+  <g fill="url(#smsGradient)">
+    <rect x="20" y="36" width="16" height="36" rx="4"/>
+    <rect x="44" y="24" width="16" height="48" rx="4"/>
+    <rect x="68" y="44" width="16" height="28" rx="4"/>
+  </g>
+  <circle cx="32" cy="30" r="6" fill="#12c2e9" opacity="0.85"/>
+  <path d="M20 74h56v6H20z" fill="#fff" opacity="0.15"/>
+</svg>

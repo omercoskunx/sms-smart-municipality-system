@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <property name="now" value="current_timestamp" dbms="postgresql"/>
+    <property name="floatType" value="float4" dbms="postgresql"/>
+    <property name="clobType" value="clob" dbms="postgresql"/>
+    <property name="blobType" value="blob" dbms="postgresql"/>
+    <property name="uuidType" value="uuid" dbms="postgresql"/>
+    <property name="datetimeType" value="datetime" dbms="postgresql"/>
+    <property name="timeType" value="time(6)" dbms="postgresql"/>
+
+    <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250422004102_added_entity_Employee.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250422004103_added_entity_Category.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250422004104_added_entity_Complaint.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250422004105_added_entity_Region.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250422004106_added_entity_Notification.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250422004107_added_entity_ComplaintLog.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20250422004102_added_entity_constraints_Employee.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250422004103_added_entity_constraints_Category.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250422004104_added_entity_constraints_Complaint.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250422004106_added_entity_constraints_Notification.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <include file="config/liquibase/changelog/20240521000001_add_geolocation_to_region.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250601000200_set_region_id_default.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240522000001_add_sinop_neighborhoods.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240522020000_drop_sentiment_from_complaint.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250515000300_update_sentiment_column.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250515000400_fix_sentiment_nullable.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250601000100_insert_demo_data.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+</databaseChangeLog>

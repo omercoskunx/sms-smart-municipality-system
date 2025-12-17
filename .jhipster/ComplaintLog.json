@@ -1,0 +1,46 @@
+{
+  "annotations": {
+    "changelogDate": "20250422004107"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "oldStatus",
+      "fieldType": "Status",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PENDING,IN_PROGRESS,COMPLETED"
+    },
+    {
+      "fieldName": "newStatus",
+      "fieldType": "Status",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PENDING,IN_PROGRESS,COMPLETED"
+    },
+    {
+      "fieldName": "oldAssignedEmployee",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "newAssignedEmployee",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "comment",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "changeDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "changedBy",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "ComplaintLog",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

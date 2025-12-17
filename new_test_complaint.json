@@ -1,0 +1,14 @@
+{
+  "title": "Yeni Test Şikayet",
+  "description": "Bu bir test şikayetidir",
+  "status": "PENDING",
+  "priority": "MEDIUM",
+  "createdDate": "2025-05-09T10:00:00Z",
+  "lastModifiedDate": "2025-05-09T10:00:00Z",
+  "latitude": 42.03,
+  "longitude": 35.16,
+  "neighborhood": "Ada Mahallesi",
+  "category": { "id": 1751 },
+  "assignedEmployee": { "id": 1702 },
+  "user": { "id": 2, "login": "user" }
+}

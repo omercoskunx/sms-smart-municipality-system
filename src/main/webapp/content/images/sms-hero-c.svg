@@ -1,0 +1,19 @@
+<svg width="1600" height="600" viewBox="0 0 1600 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="heroCGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#16222A"/>
+      <stop offset="100%" stop-color="#3A6073"/>
+    </linearGradient>
+    <linearGradient id="heroCLines" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.4)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="600" fill="url(#heroCGrad)" />
+  <g stroke="url(#heroCLines)" stroke-width="2" opacity="0.4">
+    <path d="M0 380 C400 300 700 500 1100 420 S1600 480 1600 480" fill="none"/>
+    <path d="M0 460 C450 430 900 550 1600 520" fill="none"/>
+    <path d="M0 300 C600 260 900 360 1600 320" fill="none"/>
+  </g>
+  <circle cx="1250" cy="200" r="160" fill="rgba(255,255,255,0.2)" />
+</svg>

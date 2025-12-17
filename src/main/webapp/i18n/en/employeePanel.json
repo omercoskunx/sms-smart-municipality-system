@@ -1,0 +1,30 @@
+{
+  "employeePanel": {
+    "title": "Employee Panel",
+    "subtitle": "View your profile information and assigned complaints",
+    "notifications": "Notifications",
+    "noNotifications": "You have no notifications",
+    "assignedComplaints": "Assigned Complaints",
+    "noAssignedComplaints": "You have no assigned complaints",
+    "categoryComplaints": "Category Complaints",
+    "noCategoryComplaints": "There are no complaints for your categories",
+    "profile": "Profile",
+    "viewComplaint": "View Complaint",
+    "markAsRead": "Mark as Read",
+    "markAllAsRead": "Mark All as Read",
+    "deleteNotification": "Delete Notification",
+    "deleteAllNotifications": "Delete All Notifications",
+    "updateStatus": "Update Status",
+    "addComment": "Add Comment",
+    "lastUpdated": "Last Updated",
+    "text": "Welcome to your employee panel. Here you can manage complaints assigned to you, view your notifications and more.",
+    "menu": "Menu",
+    "unreadNotifications": "You have {{count}} unread notifications",
+    "noUnreadNotifications": "You have no unread notifications",
+    "assignedComplaintsCount": "View and manage all {{count}} complaints assigned to you",
+    "categoryComplaintsDesc": "Browse {{count}} complaints from your assigned categories",
+    "complaintsByStatus": "Complaints by Status",
+    "yourProfile": "Your Profile",
+    "profileDesc": "View and update your profile information and account settings"
+  }
+}

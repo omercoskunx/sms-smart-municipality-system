@@ -1,0 +1,7 @@
+export enum NotificationType {
+  NEW_COMPLAINT = 'NEW_COMPLAINT',
+
+  STATUS_UPDATE = 'STATUS_UPDATE',
+
+  ASSIGNMENT = 'ASSIGNMENT',
+}

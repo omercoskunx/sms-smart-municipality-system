@@ -1,0 +1,48 @@
+{
+  "smsApp": {
+    "complaint": {
+      "home": {
+        "title": "Complaints",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Complaint",
+        "createOrEditLabel": "Create or edit a Complaint",
+        "notFound": "No Complaints found"
+      },
+      "created": "A new Complaint is created with identifier {{ param }}",
+      "updated": "A Complaint is updated with identifier {{ param }}",
+      "deleted": "A Complaint is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Complaint {{ id }}?"
+      },
+      "detail": {
+        "title": "Complaint"
+      },
+      "id": "ID",
+      "title": "Title",
+      "description": "Description",
+      "status": "Status",
+      "priority": "Priority",
+      "createdDate": "Created Date",
+      "lastModifiedDate": "Last Modified Date",
+      "neighborhood": "Neighborhood",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "category": "Category",
+      "region": "Region",
+      "user": "User",
+      "assignedEmployee": "Assigned Employee",
+      "status": {
+        "PENDING": "Pending",
+        "IN_PROGRESS": "In Progress",
+        "COMPLETED": "Completed"
+      }
+    }
+  },
+  "complaint": {
+    "status": {
+      "PENDING": "Pending",
+      "IN_PROGRESS": "In Progress",
+      "COMPLETED": "Completed"
+    }
+  }
+}

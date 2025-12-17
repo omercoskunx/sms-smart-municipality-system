@@ -1,0 +1,48 @@
+{
+  "smsApp": {
+    "complaint": {
+      "home": {
+        "title": "Complaints",
+        "refreshListLabel": "Listeyi yenile",
+        "createLabel": "Yeni Complaint ekle",
+        "createOrEditLabel": "Yeni Complaint ekle veya guncelle",
+        "notFound": "Complaints kaydi bulunamadi"
+      },
+      "created": "{{ param }} ID ile bir Complaint eklendi",
+      "updated": "{{ param }} nolu Complaint guncellendi",
+      "deleted": "{{ param }} nolu Complaint silindi",
+      "delete": {
+        "question": "{{ id }} nolu Complaint silinecek. Devem etmek istiyor musunuz?"
+      },
+      "detail": {
+        "title": "Complaint"
+      },
+      "id": "ID",
+      "title": "Title",
+      "description": "Description",
+      "status": "Status",
+      "priority": "Priority",
+      "createdDate": "Created Date",
+      "lastModifiedDate": "Last Modified Date",
+      "neighborhood": "Neighborhood",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "category": "Category",
+      "region": "Region",
+      "user": "User",
+      "assignedEmployee": "Assigned Employee",
+      "status": {
+        "PENDING": "Beklemede",
+        "IN_PROGRESS": "İşlemde",
+        "COMPLETED": "Tamamlandı"
+      }
+    }
+  },
+  "complaint": {
+    "status": {
+      "PENDING": "Beklemede",
+      "IN_PROGRESS": "İşlemde",
+      "COMPLETED": "Tamamlandı"
+    }
+  }
+}

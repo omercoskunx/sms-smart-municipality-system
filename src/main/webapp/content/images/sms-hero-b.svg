@@ -1,0 +1,17 @@
+<svg width="1600" height="600" viewBox="0 0 1600 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="heroBGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2027"/>
+      <stop offset="50%" stop-color="#203a43"/>
+      <stop offset="100%" stop-color="#2c5364"/>
+    </linearGradient>
+    <radialGradient id="heroBGlow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.5)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="600" fill="url(#heroBGrad)" />
+  <circle cx="900" cy="250" r="400" fill="url(#heroBGlow)" />
+  <path d="M0 470 L1600 370 V600 H0Z" fill="rgba(255,255,255,0.08)" />
+  <path d="M0 420 L1600 520 V600 H0Z" fill="rgba(0,0,0,0.25)" />
+</svg>

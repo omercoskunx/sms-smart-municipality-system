@@ -1,0 +1,30 @@
+{
+  "smsApp": {
+    "complaintLog": {
+      "home": {
+        "title": "Complaint Logs",
+        "refreshListLabel": "Listeyi yenile",
+        "createLabel": "Yeni Complaint Log ekle",
+        "createOrEditLabel": "Yeni Complaint Log ekle veya guncelle",
+        "notFound": "Complaint Logs kaydi bulunamadi"
+      },
+      "created": "{{ param }} ID ile bir Complaint Log eklendi",
+      "updated": "{{ param }} nolu Complaint Log guncellendi",
+      "deleted": "{{ param }} nolu Complaint Log silindi",
+      "delete": {
+        "question": "{{ id }} nolu Complaint Log silinecek. Devem etmek istiyor musunuz?"
+      },
+      "detail": {
+        "title": "Complaint Log"
+      },
+      "id": "ID",
+      "oldStatus": "Old Status",
+      "newStatus": "New Status",
+      "oldAssignedEmployee": "Old Assigned Employee",
+      "newAssignedEmployee": "New Assigned Employee",
+      "comment": "Comment",
+      "changeDate": "Change Date",
+      "changedBy": "Changed By"
+    }
+  }
+}

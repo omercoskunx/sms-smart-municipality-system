@@ -1,0 +1,15 @@
+{
+  "id": 1951,
+  "title": "altyapı",
+  "description": "altyapı sorun testi",
+  "status": "PENDING",
+  "priority": "MEDIUM",
+  "createdDate": "2025-05-07T21:00:00Z",
+  "lastModifiedDate": "2025-05-07T21:00:00Z",
+  "latitude": 42.03,
+  "longitude": 35.16,
+  "neighborhood": "Ada Mahallesi",
+  "category": { "id": 1502 },
+  "assignedEmployee": { "id": 1701 },
+  "user": { "id": 2, "login": "user" }
+}

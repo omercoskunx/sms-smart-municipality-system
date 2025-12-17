@@ -1,0 +1,2 @@
+Bu dizin şu anda boş tutulmaktadır ve gelecekte chatbot entegrasyonu veya benzer işlevler için kullanılabilir.
+(This directory is currently kept empty and can be used for chatbot integration or similar functionalities in the future.)

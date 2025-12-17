@@ -1,0 +1,87 @@
+entity Employee {
+    firstName String required,
+    lastName String required,
+    email String required unique,
+    phoneNumber String,
+    hireDate Instant
+}
+
+entity Category {
+    name String required unique,
+    description String
+}
+
+entity Complaint {
+    title String required,
+    description TextBlob required,
+    status Status required,
+    priority Priority required,
+    createdDate Instant required,
+    lastModifiedDate Instant required,
+    neighborhood String required,
+    latitude BigDecimal,
+    longitude BigDecimal
+}
+
+entity Region {
+    name String required unique,
+    city String required,
+    district String required,
+    complaintCount Integer
+}
+
+entity Notification {
+    message String required,
+    createdDate Instant required,
+    isRead Boolean,
+    type NotificationType required
+}
+
+entity ComplaintLog {
+    oldStatus Status required,
+    newStatus Status required,
+    oldAssignedEmployee String,
+    newAssignedEmployee String,
+    comment String,
+    changeDate Instant,
+    changedBy String required
+}
+
+enum Priority {
+    HIGH,
+    MEDIUM,
+    LOW
+}
+
+enum Status {
+    PENDING,
+    IN_PROGRESS,
+    COMPLETED
+}
+
+enum NotificationType {
+    NEW_COMPLAINT,
+    STATUS_UPDATE,
+    ASSIGNMENT
+}
+
+relationship OneToOne {
+    Employee{user(login)} to User with builtInEntity
+}
+
+relationship ManyToOne {
+    Complaint{category} to Category,
+    Complaint{region} to Region,
+    Complaint{user(login)} to User with builtInEntity,
+    Complaint{assignedEmployee(email)} to Employee,
+    Notification{complaint} to Complaint,
+    Notification{user(login)} to User with builtInEntity
+}
+
+relationship ManyToMany {
+    Category{employees} to Employee{categories}
+}
+
+paginate Complaint, Notification with pagination
+service all with serviceImpl
+dto * with mapstruct

@@ -1,0 +1,957 @@
+/* ==========================================================================
+Ana sayfa stilleri
+========================================================================== */
+.hipster {
+  display: none;
+}
+
+.overview-hub {
+  padding: 2.5rem 1.5rem 3rem;
+  background: radial-gradient(circle at top, rgba(19, 33, 68, 0.92), rgba(4, 9, 20, 0.96));
+  border-radius: 36px;
+  color: #e2e8f0;
+
+  .card-panel {
+    background: rgba(8, 13, 31, 0.95);
+    border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+  }
+
+  .summary-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+
+    .summary-item {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 20px;
+      padding: 1.25rem;
+      text-align: center;
+
+      p {
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-size: 0.65rem;
+        color: rgba(226, 232, 240, 0.7);
+        margin-bottom: 0.4rem;
+      }
+
+      h3 {
+        font-size: 2rem;
+        margin-bottom: 0.3rem;
+        color: #f8fbff;
+      }
+
+      span {
+        font-size: 0.85rem;
+        color: rgba(226, 232, 240, 0.75);
+      }
+    }
+  }
+
+  .hub-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.5rem;
+    border-radius: 22px;
+    background: rgba(8, 13, 31, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+    box-shadow: 0 20px 35px rgba(3, 7, 25, 0.45);
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      border-color: rgba(78, 84, 200, 0.45);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #f8fbff;
+    }
+
+    p {
+      margin: 0;
+      color: rgba(226, 232, 240, 0.75);
+      font-size: 0.9rem;
+    }
+  }
+
+  .hub-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #4e54c8, #8f94fb);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: #fff;
+  }
+
+  .hub-card-metric {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #cbd5ff;
+  }
+
+  .quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .quick-action-btn {
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #f8fbff;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.06);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+  }
+}
+
+// Hero Carousel Bölümü
+.hero-carousel-section {
+  position: relative;
+  margin-bottom: 4rem;
+  overflow: hidden;
+  background: radial-gradient(circle at top, rgba(19, 33, 68, 0.9), #040914 65%);
+  border-bottom-left-radius: 60px;
+  border-bottom-right-radius: 60px;
+  box-shadow: 0 25px 55px rgba(8, 12, 24, 0.45);
+}
+
+.hero-carousel {
+  .carousel-image-container {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+
+    .carousel-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.8;
+    }
+
+    .carousel-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(130deg, rgba(2, 6, 23, 0.9) 0%, rgba(15, 23, 42, 0.6) 60%, rgba(59, 72, 192, 0.3) 100%);
+      z-index: 1;
+    }
+
+    .carousel-content {
+      position: absolute;
+      bottom: 60px;
+      left: 0;
+      width: 100%;
+      z-index: 2;
+      color: #f2f5ff;
+      text-align: center;
+      padding: 0 20px;
+
+      .carousel-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .carousel-description {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+      }
+    }
+  }
+
+  .carousel-indicators {
+    button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.5);
+
+      &.active {
+        background-color: white;
+      }
+    }
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    z-index: 10;
+    width: 10%;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.hero-content-overlay {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.hero-card {
+  display: flex;
+  background: linear-gradient(145deg, rgba(8, 13, 31, 0.95), rgba(23, 37, 84, 0.92));
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  max-width: 900px;
+  margin: 0 auto;
+  animation: fadeInUp 1s ease-out;
+
+  .hero-card-body {
+    flex: 1;
+    padding: 2.5rem;
+
+    .hero-title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #f8fbff;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: rgba(240, 245, 255, 0.85);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  }
+
+  .hero-card-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(2, 6, 23, 0.75);
+
+    img {
+      height: 120px;
+      filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+    }
+
+    .hero-logo-placeholder {
+      width: 140px;
+      height: 140px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #9fb4ff;
+      background: rgba(12, 23, 52, 0.6);
+      box-shadow: inset 0 0 20px rgba(57, 79, 174, 0.4);
+
+      svg {
+        color: #9fb4ff;
+      }
+    }
+  }
+}
+
+.citizen-hub {
+  padding: 2.5rem 1.5rem 3rem;
+  background: radial-gradient(circle at top, rgba(19, 33, 68, 0.92), rgba(4, 9, 20, 0.96));
+  border-radius: 36px;
+  color: #e2e8f0;
+
+  .card-panel {
+    background: rgba(8, 13, 31, 0.95);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    box-shadow: 0 25px 45px rgba(3, 7, 25, 0.4);
+  }
+
+  .citizen-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    @media (min-width: 992px) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  .citizen-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 0.3rem;
+  }
+
+  .citizen-subtitle {
+    margin-bottom: 0.8rem;
+    color: rgba(226, 232, 240, 0.75);
+    max-width: 520px;
+  }
+
+  .citizen-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .citizen-tag {
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.55rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fbff;
+  }
+
+  .citizen-action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .citizen-action-btn {
+    border-radius: 999px;
+    padding: 0.85rem 1.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+
+    &.primary {
+      background: linear-gradient(120deg, #4e54c8, #8f94fb);
+      color: #fff;
+      box-shadow: 0 15px 30px rgba(78, 84, 200, 0.4);
+    }
+
+    &.outline {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #f8fbff;
+    }
+
+    &.ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fbff;
+    }
+  }
+
+  .citizen-summary {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+
+    .summary-item {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 20px;
+      padding: 1.25rem;
+      text-align: center;
+
+      p {
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-size: 0.65rem;
+        color: rgba(226, 232, 240, 0.7);
+        margin-bottom: 0.3rem;
+      }
+
+      h3 {
+        font-size: 1.9rem;
+        margin-bottom: 0.25rem;
+        color: #f8fbff;
+      }
+
+      span {
+        color: rgba(226, 232, 240, 0.75);
+        font-size: 0.85rem;
+      }
+    }
+  }
+
+  .citizen-grid {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 1.5rem;
+
+    @media (max-width: 991px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .citizen-panel {
+    background: rgba(255, 255, 255, 0.015);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 1.75rem;
+    min-height: 240px;
+  }
+
+  .panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+
+    p {
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 0.35rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin: 0;
+      color: #f8fbff;
+    }
+
+    .panel-link {
+      color: #cbd5ff;
+      text-decoration: none;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+
+  .citizen-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .timeline-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .timeline-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #4e54c8, #8f94fb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+
+  .timeline-title {
+    margin: 0;
+    font-weight: 600;
+    color: #f8fbff;
+  }
+
+  .timeline-chip {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+  }
+
+  .timeline-link {
+    margin-left: auto;
+    color: #cbd5ff;
+    text-decoration: none;
+  }
+
+  .support-links {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+
+    li {
+      margin-bottom: 0.75rem;
+
+      a {
+        color: #e2e8f0;
+        text-decoration: none;
+
+        &:hover {
+          color: #fff;
+        }
+      }
+    }
+  }
+
+  .citizen-support-card {
+    padding: 1.25rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    h4 {
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: rgba(226, 232, 240, 0.75);
+    }
+  }
+
+  .notifications-panel .panel-heading {
+    flex-direction: column;
+    align-items: flex-start;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .citizen-notifications {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .notification-row {
+    padding: 0.95rem 1.15rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &.unread {
+      border-color: rgba(78, 84, 200, 0.35);
+      background: rgba(78, 84, 200, 0.08);
+    }
+  }
+}
+
+// Bölüm başlıkları
+.section-title-container {
+  text-align: center;
+  margin-bottom: 3rem;
+
+  .section-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #172b4d;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.1rem;
+    color: #8898aa;
+    margin-bottom: 1rem;
+  }
+
+  .section-divider {
+    height: 4px;
+    width: 50px;
+    background: linear-gradient(90deg, #4e54c8, #8f94fb);
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+}
+
+// Adım kartları
+.feature-card {
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow:
+    0 7px 14px rgba(50, 50, 93, 0.1),
+    0 3px 6px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+  text-align: center;
+  background: linear-gradient(135deg, #0f172a, #1f2e5c);
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow:
+      0 15px 35px rgba(50, 50, 93, 0.1),
+      0 5px 15px rgba(0, 0, 0, 0.07);
+  }
+
+  .feature-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 2rem;
+    color: white;
+    position: relative;
+
+    svg {
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+
+    .step-number {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 30px;
+      height: 30px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #172b4d;
+      font-weight: bold;
+      font-size: 1rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .feature-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+    color: #f1f5ff;
+  }
+
+  .feature-text {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+  }
+}
+
+// Tanıtım kartları
+.promo-section {
+  margin-bottom: 4rem;
+}
+
+.promo-card {
+  height: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow:
+    0 15px 35px rgba(50, 50, 93, 0.1),
+    0 5px 15px rgba(0, 0, 0, 0.07);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow:
+      0 20px 40px rgba(50, 50, 93, 0.15),
+      0 10px 20px rgba(0, 0, 0, 0.1);
+
+    .promo-card-image img {
+      transform: scale(1.1);
+    }
+  }
+
+  .promo-card-image {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.7));
+    }
+  }
+
+  .promo-card-content {
+    padding: 1.5rem;
+    background: linear-gradient(140deg, #0a1427, #141f3d);
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #f8fbff;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+  }
+}
+
+// Belediye hakkında bölümü
+.municipality-section {
+  padding: 3rem 0;
+  margin: 4rem 0;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(10, 19, 45, 0.7), rgba(13, 32, 80, 0.85));
+    border-radius: 15px;
+    z-index: -1;
+  }
+
+  .municipality-image-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+
+    .municipality-logo {
+      max-width: 80%;
+      max-height: 200px;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+      animation: float 6s ease-in-out infinite;
+    }
+  }
+
+  .municipality-content {
+    padding: 2rem;
+
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #172b4d;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: #525f7f;
+      line-height: 1.6;
+
+      &.lead {
+        font-size: 1.2rem;
+        font-weight: 500;
+      }
+    }
+
+    .municipality-links {
+      margin-top: 2rem;
+    }
+  }
+}
+
+// İletişim kartı
+.contact-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow:
+    0 15px 35px rgba(50, 50, 93, 0.1),
+    0 5px 15px rgba(0, 0, 0, 0.07);
+
+  .contact-card-header {
+    background: linear-gradient(87deg, #4e54c8 0, #8f94fb 100%);
+    color: white;
+    padding: 1.5rem;
+    border: none;
+
+    h3 {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+    }
+  }
+
+  .contact-card-body {
+    padding: 2rem;
+  }
+
+  .contact-info {
+    text-align: center;
+    padding: 1rem;
+
+    .contact-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #f8f9fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.5rem;
+      color: #4e54c8;
+      box-shadow:
+        0 7px 14px rgba(50, 50, 93, 0.1),
+        0 3px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #172b4d;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: #525f7f;
+      line-height: 1.6;
+    }
+  }
+}
+
+// Animasyonlar
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 1s ease-out;
+}
+
+// Gradient butonlar
+.btn-gradient-primary {
+  background: linear-gradient(87deg, #4e54c8 0, #8f94fb 100%);
+  border: none;
+  color: white;
+  box-shadow:
+    0 7px 14px rgba(50, 50, 93, 0.1),
+    0 3px 6px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 10px 25px rgba(50, 50, 93, 0.15),
+      0 5px 10px rgba(0, 0, 0, 0.1);
+    color: white;
+  }
+}
+
+// Responsive
+@media (max-width: 992px) {
+  .hero-card {
+    flex-direction: column;
+
+    .hero-card-image {
+      order: -1;
+      padding: 1.5rem;
+
+      img {
+        height: 80px;
+      }
+    }
+  }
+
+  .hero-carousel .carousel-image-container {
+    height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-carousel .carousel-image-container {
+    height: 350px;
+
+    .carousel-content .carousel-title {
+      font-size: 2.2rem;
+    }
+  }
+
+  .section-title-container .section-title {
+    font-size: 1.8rem;
+  }
+
+  .municipality-section {
+    padding: 2rem 0;
+
+    .municipality-content {
+      padding: 1rem;
+
+      h2 {
+        font-size: 2rem;
+      }
+    }
+  }
+}

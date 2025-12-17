@@ -1,0 +1,30 @@
+{
+  "smsApp": {
+    "complaintLog": {
+      "home": {
+        "title": "Complaint Logs",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Complaint Log",
+        "createOrEditLabel": "Create or edit a Complaint Log",
+        "notFound": "No Complaint Logs found"
+      },
+      "created": "A new Complaint Log is created with identifier {{ param }}",
+      "updated": "A Complaint Log is updated with identifier {{ param }}",
+      "deleted": "A Complaint Log is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Complaint Log {{ id }}?"
+      },
+      "detail": {
+        "title": "Complaint Log"
+      },
+      "id": "ID",
+      "oldStatus": "Old Status",
+      "newStatus": "New Status",
+      "oldAssignedEmployee": "Old Assigned Employee",
+      "newAssignedEmployee": "New Assigned Employee",
+      "comment": "Comment",
+      "changeDate": "Change Date",
+      "changedBy": "Changed By"
+    }
+  }
+}

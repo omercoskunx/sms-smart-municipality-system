@@ -1,0 +1,177 @@
+$header-color: #f7fbff;
+$header-color-secondary: rgba(247, 251, 255, 0.75);
+$header-color-hover: lighten($header-color, 10%);
+
+/* ==========================================================================
+Development Ribbon
+========================================================================== */
+.ribbon {
+  background-color: rgba(170, 0, 0, 0.7);
+  left: -3.5em;
+  -moz-transform: rotate(-45deg);
+  -ms-transform: rotate(-45deg);
+  -o-transform: rotate(-45deg);
+  -webkit-transform: rotate(-45deg);
+  transform: rotate(-45deg);
+  overflow: hidden;
+  position: absolute;
+  top: 40px;
+  white-space: nowrap;
+  width: 15em;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0.75;
+  a {
+    color: #fff;
+    display: block;
+    font-weight: 600;
+    margin: 1px 0;
+    padding: 10px 50px;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================================
+Navbar styles
+========================================================================== */
+.navbar-brand {
+  overflow: hidden;
+  max-width: 210px; /* Logo ve başlık için maksimum genişlik */
+}
+
+/* Sadece giriş/çıkış için minimal düzenleme */
+#account-menu {
+  .dropdown-item {
+    font-weight: 600;
+  }
+
+  [data-cy='logout'] {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+    margin-top: 0.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+
+    &:hover,
+    &:focus {
+      background-color: rgba(220, 53, 69, 0.2);
+      color: #dc3545;
+    }
+  }
+}
+
+#app-header {
+  .bg-primary {
+    background: linear-gradient(120deg, #050d1f 0%, #162750 45%, #2c4acb 100%) !important;
+    box-shadow: 0 12px 30px rgba(5, 13, 31, 0.5);
+  }
+
+  .navbar {
+    padding: 0.35rem 0.75rem;
+
+    .navbar-toggler {
+      border: none;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.4rem;
+      margin-right: 0.5rem;
+
+      &:focus {
+        box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.15);
+      }
+    }
+
+    .nav-link {
+      padding: 0.4rem 0.6rem;
+      color: $header-color-secondary;
+      font-weight: 600;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      border-radius: 999px;
+
+      &:hover {
+        color: $header-color;
+        background-color: rgba(255, 255, 255, 0.15);
+      }
+
+      &.active {
+        color: $header-color;
+        background-color: rgba(255, 255, 255, 0.22);
+      }
+    }
+
+    .dropdown-menu {
+      .dropdown-item {
+        padding: 0.6rem 1.2rem;
+
+        &:hover,
+        &:focus {
+          background-color: rgba(78, 84, 200, 0.1);
+          color: #4e54c8;
+        }
+
+        svg {
+          margin-right: 0.5rem;
+          vertical-align: middle;
+        }
+      }
+    }
+  }
+}
+
+.brand-logo {
+  &:hover {
+    text-decoration: none;
+  }
+  .brand-icon {
+    height: 42px;
+    width: 42px;
+    display: inline-block;
+
+    img {
+      width: 42px;
+    }
+  }
+}
+
+.brand-title {
+  font-size: 1.2rem;
+  margin-left: 0.4rem;
+  color: $header-color;
+  font-weight: 700;
+}
+
+.loading-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #11cdef, #4e54c8);
+  position: absolute;
+  top: 0;
+  z-index: 1031;
+}
+
+// Locale dropdown özel stili
+.locale-dropdown .dropdown-toggle::after {
+  display: none;
+}
+
+// İyileştirilmiş mobil düzenleme
+@media screen and (max-width: 991px) {
+  .navbar-collapse {
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    padding-bottom: 1rem;
+  }
+
+  #header-tabs {
+    margin-top: 0.5rem;
+  }
+
+  .navbar-brand {
+    max-width: 190px;
+  }
+
+  .brand-title {
+    font-size: 1rem;
+  }
+}

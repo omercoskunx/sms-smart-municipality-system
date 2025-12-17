@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Region tablosuna geolocation (enlem/boylam) alanları eklenmesi.
+    -->
+    <changeSet id="20240521000001-1" author="system">
+        <comment>Region tablosuna latitude ve longitude alanları ekleniyor</comment>
+        <addColumn tableName="region">
+            <column name="latitude" type="decimal(21,6)">
+                <constraints nullable="true" />
+            </column>
+            <column name="longitude" type="decimal(21,6)">
+                <constraints nullable="true" />
+            </column>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog> 

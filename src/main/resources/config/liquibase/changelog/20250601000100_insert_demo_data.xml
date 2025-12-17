@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20250601000100-demo-data" author="codex" context="demo">
+        <!-- Categories -->
+        <sql>
+            INSERT INTO category (id, name, description)
+            SELECT nextval('sequence_generator'), 'Electricity', 'Problems related to electrical supply and public lighting.'
+            WHERE NOT EXISTS (SELECT 1 FROM category WHERE name = 'Electricity');
+        </sql>
+        <sql>
+            INSERT INTO category (id, name, description)
+            SELECT nextval('sequence_generator'), 'Water', 'Issues related to municipal water distribution.'
+            WHERE NOT EXISTS (SELECT 1 FROM category WHERE name = 'Water');
+        </sql>
+        <sql>
+            INSERT INTO category (id, name, description)
+            SELECT nextval('sequence_generator'), 'Infrastructure', 'Roads, sewers, bridges, and critical infrastructure.'
+            WHERE NOT EXISTS (SELECT 1 FROM category WHERE name = 'Infrastructure');
+        </sql>
+        <sql>
+            INSERT INTO category (id, name, description)
+            SELECT nextval('sequence_generator'), 'Environment', 'Parks, green spaces, and environmental quality.'
+            WHERE NOT EXISTS (SELECT 1 FROM category WHERE name = 'Environment');
+        </sql>
+        <sql>
+            INSERT INTO category (id, name, description)
+            SELECT nextval('sequence_generator'), 'Public Relations', 'Citizen outreach and communication issues.'
+            WHERE NOT EXISTS (SELECT 1 FROM category WHERE name = 'Public Relations');
+        </sql>
+
+        <!-- Regions -->
+        <sql>
+            INSERT INTO region (id, name, city, district, complaint_count, latitude, longitude)
+            SELECT nextval('sequence_generator'), 'Ada', 'Sinop', 'Merkez', 2, 42.029260, 35.161343
+            WHERE NOT EXISTS (SELECT 1 FROM region WHERE name = 'Ada');
+        </sql>
+        <sql>
+            INSERT INTO region (id, name, city, district, complaint_count, latitude, longitude)
+            SELECT nextval('sequence_generator'), 'Gelincik', 'Sinop', 'Merkez', 1, 42.025798, 35.142883
+            WHERE NOT EXISTS (SELECT 1 FROM region WHERE name = 'Gelincik');
+        </sql>
+        <sql>
+            INSERT INTO region (id, name, city, district, complaint_count, latitude, longitude)
+            SELECT nextval('sequence_generator'), 'Kefevi', 'Sinop', 'Merkez', 1, 42.016193, 35.137733
+            WHERE NOT EXISTS (SELECT 1 FROM region WHERE name = 'Kefevi');
+        </sql>
+        <sql>
+            INSERT INTO region (id, name, city, district, complaint_count, latitude, longitude)
+            SELECT nextval('sequence_generator'), 'İncedayı', 'Sinop', 'Merkez', 1, 42.028653, 35.155841
+            WHERE NOT EXISTS (SELECT 1 FROM region WHERE name = 'İncedayı');
+        </sql>
+
+        <!-- Employees -->
+        <sql>
+            INSERT INTO employee (id, first_name, last_name, email, phone_number, hire_date)
+            SELECT nextval('sequence_generator'), 'John', 'Doe', 'john.doe@sms.demo', '+90 312 555 0101', '2025-05-02T09:00:00Z'
+            WHERE NOT EXISTS (SELECT 1 FROM employee WHERE email = 'john.doe@sms.demo');
+        </sql>
+        <sql>
+            INSERT INTO employee (id, first_name, last_name, email, phone_number, hire_date)
+            SELECT nextval('sequence_generator'), 'Merve', 'Kaya', 'merve.kaya@sms.demo', '+90 312 555 0102', '2025-05-02T09:15:00Z'
+            WHERE NOT EXISTS (SELECT 1 FROM employee WHERE email = 'merve.kaya@sms.demo');
+        </sql>
+        <sql>
+            INSERT INTO employee (id, first_name, last_name, email, phone_number, hire_date)
+            SELECT nextval('sequence_generator'), 'Selin', 'Demir', 'selin.demir@sms.demo', '+90 312 555 0103', '2025-05-02T09:30:00Z'
+            WHERE NOT EXISTS (SELECT 1 FROM employee WHERE email = 'selin.demir@sms.demo');
+        </sql>
+
+        <!-- Category assignments -->
+        <sql>
+            INSERT INTO rel_category__employees (category_id, employees_id)
+            SELECT c.id, e.id
+            FROM category c
+            JOIN employee e ON e.email = 'john.doe@sms.demo'
+            WHERE c.name = 'Electricity'
+              AND NOT EXISTS (
+                  SELECT 1 FROM rel_category__employees r
+                  WHERE r.category_id = c.id AND r.employees_id = e.id
+              );
+        </sql>
+        <sql>
+            INSERT INTO rel_category__employees (category_id, employees_id)
+            SELECT c.id, e.id
+            FROM category c
+            JOIN employee e ON e.email = 'merve.kaya@sms.demo'
+            WHERE c.name = 'Water'
+              AND NOT EXISTS (
+                  SELECT 1 FROM rel_category__employees r
+                  WHERE r.category_id = c.id AND r.employees_id = e.id
+              );
+        </sql>
+        <sql>
+            INSERT INTO rel_category__employees (category_id, employees_id)
+            SELECT c.id, e.id
+            FROM category c
+            JOIN employee e ON e.email = 'selin.demir@sms.demo'
+            WHERE c.name = 'Infrastructure'
+              AND NOT EXISTS (
+                  SELECT 1 FROM rel_category__employees r
+                  WHERE r.category_id = c.id AND r.employees_id = e.id
+              );
+        </sql>
+        <sql>
+            INSERT INTO rel_category__employees (category_id, employees_id)
+            SELECT c.id, e.id
+            FROM category c
+            JOIN employee e ON e.email = 'john.doe@sms.demo'
+            WHERE c.name = 'Environment'
+              AND NOT EXISTS (
+                  SELECT 1 FROM rel_category__employees r
+                  WHERE r.category_id = c.id AND r.employees_id = e.id
+              );
+        </sql>
+        <sql>
+            INSERT INTO rel_category__employees (category_id, employees_id)
+            SELECT c.id, e.id
+            FROM category c
+            JOIN employee e ON e.email = 'merve.kaya@sms.demo'
+            WHERE c.name = 'Public Relations'
+              AND NOT EXISTS (
+                  SELECT 1 FROM rel_category__employees r
+                  WHERE r.category_id = c.id AND r.employees_id = e.id
+              );
+        </sql>
+
+        <!-- Complaints -->
+        <sql>
+            INSERT INTO complaint
+                (id, title, description, status, priority, created_date, last_modified_date,
+                 neighborhood, latitude, longitude, category_id, region_id, user_id, assigned_employee_id)
+            SELECT
+                nextval('sequence_generator'),
+                'Ongoing Power Outage',
+                lo_from_bytea(0, convert_to('There has been a power outage in Ada neighborhood since last night and elderly residents are still waiting for an update.', 'UTF8')),
+                'PENDING',
+                'MEDIUM',
+                '2025-12-16T15:24:43Z',
+                '2025-12-16T15:24:43Z',
+                'Ada',
+                42.03,
+                35.16,
+                c.id,
+                r.id,
+                u.id,
+                e.id
+            FROM category c
+            JOIN region r ON r.name = 'Ada'
+            JOIN jhi_user u ON u.login = 'user'
+            JOIN employee e ON e.email = 'john.doe@sms.demo'
+            WHERE c.name = 'Electricity'
+              AND NOT EXISTS (SELECT 1 FROM complaint WHERE title = 'Ongoing Power Outage');
+        </sql>
+
+        <sql>
+            INSERT INTO complaint
+                (id, title, description, status, priority, created_date, last_modified_date,
+                 neighborhood, latitude, longitude, category_id, region_id, user_id, assigned_employee_id)
+            SELECT
+                nextval('sequence_generator'),
+                'Sparking Power Line',
+                lo_from_bytea(0, convert_to('A damaged power line is sparking into the sidewalk near İncedayı Street. Pedestrians are worried someone will get hurt.', 'UTF8')),
+                'PENDING',
+                'HIGH',
+                '2025-12-16T17:19:47Z',
+                '2025-12-16T17:19:47Z',
+                'İncedayı',
+                42.03,
+                35.16,
+                c.id,
+                r.id,
+                u.id,
+                e.id
+            FROM category c
+            JOIN region r ON r.name = 'İncedayı'
+            JOIN jhi_user u ON u.login = 'user'
+            JOIN employee e ON e.email = 'john.doe@sms.demo'
+            WHERE c.name = 'Electricity'
+              AND NOT EXISTS (SELECT 1 FROM complaint WHERE title = 'Sparking Power Line');
+        </sql>
+
+        <sql>
+            INSERT INTO complaint
+                (id, title, description, status, priority, created_date, last_modified_date,
+                 neighborhood, latitude, longitude, category_id, region_id, user_id, assigned_employee_id)
+            SELECT
+                nextval('sequence_generator'),
+                'Water Pressure Drop',
+                lo_from_bytea(0, convert_to('Residents in Gelincik report that the water pressure has been low for two days, making it difficult to cook and shower.', 'UTF8')),
+                'IN_PROGRESS',
+                'MEDIUM',
+                '2025-12-14T08:05:00Z',
+                '2025-12-15T10:42:00Z',
+                'Gelincik',
+                42.03,
+                35.14,
+                c.id,
+                r.id,
+                u.id,
+                e.id
+            FROM category c
+            JOIN region r ON r.name = 'Gelincik'
+            JOIN jhi_user u ON u.login = 'user'
+            JOIN employee e ON e.email = 'merve.kaya@sms.demo'
+            WHERE c.name = 'Water'
+              AND NOT EXISTS (SELECT 1 FROM complaint WHERE title = 'Water Pressure Drop');
+        </sql>
+
+        <sql>
+            INSERT INTO complaint
+                (id, title, description, status, priority, created_date, last_modified_date,
+                 neighborhood, latitude, longitude, category_id, region_id, user_id, assigned_employee_id)
+            SELECT
+                nextval('sequence_generator'),
+                'Collapsed Storm Drain',
+                lo_from_bytea(0, convert_to('A storm drain cover collapsed after heavy rain in Kefevi. Vehicles are swerving to avoid the open hole.', 'UTF8')),
+                'COMPLETED',
+                'HIGH',
+                '2025-11-30T06:30:00Z',
+                '2025-12-01T12:10:00Z',
+                'Kefevi',
+                42.02,
+                35.14,
+                c.id,
+                r.id,
+                u.id,
+                e.id
+            FROM category c
+            JOIN region r ON r.name = 'Kefevi'
+            JOIN jhi_user u ON u.login = 'user'
+            JOIN employee e ON e.email = 'selin.demir@sms.demo'
+            WHERE c.name = 'Infrastructure'
+              AND NOT EXISTS (SELECT 1 FROM complaint WHERE title = 'Collapsed Storm Drain');
+        </sql>
+
+        <sql>
+            INSERT INTO complaint
+                (id, title, description, status, priority, created_date, last_modified_date,
+                 neighborhood, latitude, longitude, category_id, region_id, user_id, assigned_employee_id)
+            SELECT
+                nextval('sequence_generator'),
+                'Street Lights Offline',
+                lo_from_bytea(0, convert_to('Multiple street lights are dark along Ada Caddesi, leaving the walkway unsafe at night.', 'UTF8')),
+                'IN_PROGRESS',
+                'HIGH',
+                '2025-12-15T20:10:00Z',
+                '2025-12-16T06:45:00Z',
+                'Ada',
+                42.03,
+                35.16,
+                c.id,
+                r.id,
+                u.id,
+                e.id
+            FROM category c
+            JOIN region r ON r.name = 'Ada'
+            JOIN jhi_user u ON u.login = 'user'
+            JOIN employee e ON e.email = 'john.doe@sms.demo'
+            WHERE c.name = 'Electricity'
+              AND NOT EXISTS (SELECT 1 FROM complaint WHERE title = 'Street Lights Offline');
+        </sql>
+
+        <sql>
+            INSERT INTO complaint
+                (id, title, description, status, priority, created_date, last_modified_date,
+                 neighborhood, latitude, longitude, category_id, region_id, user_id, assigned_employee_id)
+            SELECT
+                nextval('sequence_generator'),
+                'Water Tanker Delay',
+                lo_from_bytea(0, convert_to('Backup water tankers promised for Gelincik have not arrived for 36 hours and residents have run out of stored water.', 'UTF8')),
+                'PENDING',
+                'MEDIUM',
+                '2025-12-16T04:30:00Z',
+                '2025-12-16T04:30:00Z',
+                'Gelincik',
+                42.03,
+                35.14,
+                c.id,
+                r.id,
+                u.id,
+                e.id
+            FROM category c
+            JOIN region r ON r.name = 'Gelincik'
+            JOIN jhi_user u ON u.login = 'user'
+            JOIN employee e ON e.email = 'merve.kaya@sms.demo'
+            WHERE c.name = 'Water'
+              AND NOT EXISTS (SELECT 1 FROM complaint WHERE title = 'Water Tanker Delay');
+        </sql>
+
+        <sql>
+            INSERT INTO complaint
+                (id, title, description, status, priority, created_date, last_modified_date,
+                 neighborhood, latitude, longitude, category_id, region_id, user_id, assigned_employee_id)
+            SELECT
+                nextval('sequence_generator'),
+                'Playground Maintenance Request',
+                lo_from_bytea(0, convert_to('Families from Ada park request new seating and replacement of damaged playground flooring after repeated complaints.', 'UTF8')),
+                'PENDING',
+                'LOW',
+                '2025-12-13T09:20:00Z',
+                '2025-12-13T09:20:00Z',
+                'Ada',
+                42.03,
+                35.16,
+                c.id,
+                r.id,
+                u.id,
+                e.id
+            FROM category c
+            JOIN region r ON r.name = 'Ada'
+            JOIN jhi_user u ON u.login = 'user'
+            JOIN employee e ON e.email = 'john.doe@sms.demo'
+            WHERE c.name = 'Environment'
+              AND NOT EXISTS (SELECT 1 FROM complaint WHERE title = 'Playground Maintenance Request');
+        </sql>
+
+        <sql>
+            INSERT INTO complaint
+                (id, title, description, status, priority, created_date, last_modified_date,
+                 neighborhood, latitude, longitude, category_id, region_id, user_id, assigned_employee_id)
+            SELECT
+                nextval('sequence_generator'),
+                'Citizen Newsletter Backlog',
+                lo_from_bytea(0, convert_to('Residents say the promised weekly newsletter has not gone out for two weeks despite high interest in meeting schedules.', 'UTF8')),
+                'IN_PROGRESS',
+                'MEDIUM',
+                '2025-12-12T11:00:00Z',
+                '2025-12-15T08:30:00Z',
+                'İncedayı',
+                42.03,
+                35.16,
+                c.id,
+                r.id,
+                u.id,
+                e.id
+            FROM category c
+            JOIN region r ON r.name = 'İncedayı'
+            JOIN jhi_user u ON u.login = 'user'
+            JOIN employee e ON e.email = 'merve.kaya@sms.demo'
+            WHERE c.name = 'Public Relations'
+              AND NOT EXISTS (SELECT 1 FROM complaint WHERE title = 'Citizen Newsletter Backlog');
+        </sql>
+
+        <sql>
+            INSERT INTO complaint
+                (id, title, description, status, priority, created_date, last_modified_date,
+                 neighborhood, latitude, longitude, category_id, region_id, user_id, assigned_employee_id)
+            SELECT
+                nextval('sequence_generator'),
+                'Road Resurfacing Delay',
+                lo_from_bytea(0, convert_to('The resurfacing work on Sağlık Sokak stalled after milling; exposed gravel is damaging car tires.', 'UTF8')),
+                'PENDING',
+                'HIGH',
+                '2025-12-11T07:45:00Z',
+                '2025-12-11T07:45:00Z',
+                'Kefevi',
+                42.02,
+                35.14,
+                c.id,
+                r.id,
+                u.id,
+                e.id
+            FROM category c
+            JOIN region r ON r.name = 'Kefevi'
+            JOIN jhi_user u ON u.login = 'user'
+            JOIN employee e ON e.email = 'selin.demir@sms.demo'
+            WHERE c.name = 'Infrastructure'
+              AND NOT EXISTS (SELECT 1 FROM complaint WHERE title = 'Road Resurfacing Delay');
+        </sql>
+    </changeSet>
+</databaseChangeLog>

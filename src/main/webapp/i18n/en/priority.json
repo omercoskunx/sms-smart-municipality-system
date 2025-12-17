@@ -1,0 +1,10 @@
+{
+  "smsApp": {
+    "Priority": {
+      "null": "",
+      "HIGH": "HIGH",
+      "MEDIUM": "MEDIUM",
+      "LOW": "LOW"
+    }
+  }
+}

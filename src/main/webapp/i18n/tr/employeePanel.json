@@ -1,0 +1,30 @@
+{
+  "employeePanel": {
+    "title": "Çalışan Paneli",
+    "subtitle": "Çalışan bilgilerinizi ve size atanan şikayetleri buradan görebilirsiniz",
+    "notifications": "Bildirimler",
+    "noNotifications": "Hiç bildiriminiz bulunmuyor",
+    "assignedComplaints": "Atanan Şikayetler",
+    "noAssignedComplaints": "Size atanmış bir şikayet bulunmuyor",
+    "categoryComplaints": "Kategori Şikayetleri",
+    "noCategoryComplaints": "Kategorilerinize ait bir şikayet bulunmuyor",
+    "profile": "Profil",
+    "viewComplaint": "Şikayeti Görüntüle",
+    "markAsRead": "Okundu Olarak İşaretle",
+    "markAllAsRead": "Tümünü Okundu Olarak İşaretle",
+    "deleteNotification": "Bildirimi Sil",
+    "deleteAllNotifications": "Tüm Bildirimleri Sil",
+    "updateStatus": "Durumu Güncelle",
+    "addComment": "Yorum Ekle",
+    "lastUpdated": "Son Güncelleme",
+    "text": "Çalışan panelinize hoş geldiniz. Burada size atanan şikayetleri yönetebilir, bildirimlerinizi görüntüleyebilir ve daha fazlasını yapabilirsiniz.",
+    "menu": "Menü",
+    "unreadNotifications": "{{count}} okunmamış bildiriminiz var",
+    "noUnreadNotifications": "Okunmamış bildiriminiz bulunmuyor",
+    "assignedComplaintsCount": "Size atanan {{count}} şikayeti görüntüleyin ve yönetin",
+    "categoryComplaintsDesc": "Kategorilerinize ait {{count}} şikayeti görüntüleyin",
+    "complaintsByStatus": "Durumlara Göre Şikayetler",
+    "yourProfile": "Profiliniz",
+    "profileDesc": "Profil bilgilerinizi ve hesap ayarlarınızı görüntüleyin ve güncelleyin"
+  }
+}

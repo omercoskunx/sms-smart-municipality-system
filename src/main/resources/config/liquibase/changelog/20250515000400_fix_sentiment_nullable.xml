@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        Earlier changeSets meant to relax the sentiment column were marked as ran during troubleshooting,
+        so the actual NOT NULL constraint still exists on some databases. This changeSet reapplies the
+        intended schema fix in an idempotent way.
+    -->
+    <changeSet id="20250515000400-fix-sentiment-nullable" author="codex">
+        <preConditions onFail="MARK_RAN" onError="MARK_RAN">
+            <columnExists tableName="complaint" columnName="sentiment"/>
+        </preConditions>
+        <dropNotNullConstraint tableName="complaint" columnName="sentiment" columnDataType="varchar(255)"/>
+        <addDefaultValue tableName="complaint" columnName="sentiment" defaultValue="NEUTRAL"/>
+    </changeSet>
+
+</databaseChangeLog>
